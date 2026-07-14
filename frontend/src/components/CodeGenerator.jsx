@@ -177,7 +177,7 @@ export default function CodeGenerator({ apiBaseUrl, authToken }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', height: '100%', minHeight: '400px' }}>
           {code ? (
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <CodeViewer code={code} language={language} title={`generated_${language.toLowerCase()}.${language === 'C++' ? 'cpp' : language.toLowerCase() === 'javascript' ? 'js' : language.toLowerCase()}`} />
+              <CodeViewer code={code} language={language} title={`generated_code.${language === 'C++' ? 'cpp' : language === 'Python' ? 'py' : language === 'JavaScript' ? 'js' : language.toLowerCase()}`} />
             </div>
           ) : (
             <div className="glass-panel" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px', textAlign: 'center', borderStyle: 'dashed' }}>

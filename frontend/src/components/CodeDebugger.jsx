@@ -27,8 +27,8 @@ export default function CodeDebugger({ apiBaseUrl, authToken }) {
         { code },
         { headers: { Authorization: `Bearer ${authToken}` } }
       );
-      setIssues(response.data.issues);
-      setCorrectedCode(response.data.correctedCode);
+      setIssues(response.data.issues || []);
+      setCorrectedCode(response.data.correctedCode || '');
       setHasRun(true);
     } catch (err) {
       console.error(err);
@@ -95,8 +95,8 @@ export default function CodeDebugger({ apiBaseUrl, authToken }) {
                       }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                           <span className={`badge ${
-                            issue.type.includes('Syntax') ? 'badge-amber' : 'badge-cyan'
-                          }`}>{issue.type}</span>
+                            (issue.type || '').includes('Syntax') ? 'badge-amber' : 'badge-cyan'
+                          }`}>{issue.type || 'Issue'}</span>
                           <span style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>Line: {issue.line}</span>
                         </div>
                         <p style={{ margin: '4px 0', color: 'var(--text-primary)' }}><strong>Error:</strong> {issue.description}</p>

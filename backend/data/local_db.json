@@ -23,6 +23,14 @@
       "email": "tester_1782985079610@example.com",
       "password": "$2a$10$HVheXOedkGKaD/GC0sg3re8XdFqejvXA7nHeTW0IAC5mnOUHmmVtW",
       "createdAt": "2026-07-02T09:37:59.955Z"
+    },
+    {
+      "_id": "1784050238567",
+      "userId": "1784050238567",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "$2a$10$CRnFgg7a6w457wVWbJsl2eebVzn6TjfLepHS3vgUURIeBlPwGex02",
+      "createdAt": "2026-07-14T17:30:38.567Z"
     }
   ],
   "history": [
@@ -363,6 +371,19 @@
       "explanation": "",
       "optimization": "",
       "timestamp": "2026-07-02T09:53:22.047Z"
+    },
+    {
+      "_id": "1784050286678",
+      "historyId": "1784050286678",
+      "userId": "1784050238567",
+      "prompt": "Write a function that reverses a string",
+      "sourceLanguage": "",
+      "targetLanguage": "Python",
+      "generatedCode": "def solve_problem():\n    # TODO: Implement - \"Write a function that reverses a string\"\n    print(\"Executing custom logic for: Write a function that reverses a string\")\n    \n    # Placeholder implementation\n    result = \"Success!\"\n    return result\n\n# Run\nprint(solve_problem())",
+      "convertedCode": "",
+      "explanation": "",
+      "optimization": "",
+      "timestamp": "2026-07-14T17:31:26.678Z"
     }
   ],
   "feedback": [
