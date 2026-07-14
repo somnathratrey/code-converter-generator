@@ -8,7 +8,9 @@ import CodeDebugger from './components/CodeDebugger';
 import HistoryLog from './components/HistoryLog';
 import FeedbackForm from './components/FeedbackForm';
 
-const API_BASE_URL = 'http://localhost:5000';
+// Use relative URLs so requests go through the Vite dev proxy (see vite.config.js).
+// Can be overridden with VITE_API_BASE_URL for production deployments.
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');

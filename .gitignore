@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets - never commit)
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log

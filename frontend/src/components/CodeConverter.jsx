@@ -156,7 +156,7 @@ export default function CodeConverter({ apiBaseUrl, authToken }) {
                 ))}
               </select>
             </div>
-            <div style={{ paddingSelf: 'flex-end', marginTop: '18px' }}>
+            <div style={{ alignSelf: 'flex-end', marginTop: '18px' }}>
               <button
                 type="button"
                 className="btn btn-secondary"
