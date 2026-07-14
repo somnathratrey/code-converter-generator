@@ -384,6 +384,19 @@
       "explanation": "",
       "optimization": "",
       "timestamp": "2026-07-14T17:31:26.678Z"
+    },
+    {
+      "_id": "1784050816665",
+      "historyId": "1784050816665",
+      "userId": "1784050238567",
+      "prompt": "function to add two numbers",
+      "sourceLanguage": "",
+      "targetLanguage": "Python",
+      "generatedCode": "def add_numbers(a, b):\n  \"\"\"\n  Adds two numbers and returns their sum.\n\n  Args:\n    a: The first number.\n    b: The second number.\n\n  Returns:\n    The sum of a and b.\n  \"\"\"\n  return a + b\n\nif __name__ == '__main__':\n  # Example usage:\n  num1 = 5\n  num2 = 7\n  sum_result = add_numbers(num1, num2)\n  print(f\"The sum of {num1} and {num2} is: {sum_result}\")\n\n  num3 = -10.5\n  num4 = 3.2\n  sum_result_float = add_numbers(num3, num4)\n  print(f\"The sum of {num3} and {num4} is: {sum_result_float}\")",
+      "convertedCode": "",
+      "explanation": "",
+      "optimization": "",
+      "timestamp": "2026-07-14T17:40:16.665Z"
     }
   ],
   "feedback": [
