@@ -398,6 +398,155 @@ function label(s, x, y, w, text, opts = {}) {
   });
 }
 
+// ================= SLIDE: Use-Case Diagram =================
+{
+  const s = slideBase("Use-Case Diagram", "What each actor can do in the system");
+  // Actor: User (stick figure approximation: circle + lines via shapes)
+  s.addShape("ellipse", { x: 1.15, y: 2.2, w: 0.5, h: 0.5, fill: { color: C.white }, line: { color: C.navy, width: 1.5 } });
+  s.addShape("line", { x: 1.4, y: 2.7, w: 0, h: 0.9, line: { color: C.navy, width: 1.5 } });   // body
+  s.addShape("line", { x: 1.05, y: 2.95, w: 0.7, h: 0, line: { color: C.navy, width: 1.5 } }); // arms
+  s.addShape("line", { x: 1.4, y: 3.6, w: -0.3, h: 0.5, line: { color: C.navy, width: 1.5 } }); // leg L
+  s.addShape("line", { x: 1.4, y: 3.6, w: 0.3, h: 0.5, line: { color: C.navy, width: 1.5 } });  // leg R
+  s.addText("User", { x: 0.75, y: 4.15, w: 1.3, h: 0.35, align: "center", fontFace: FONT, fontSize: 13, bold: true, color: C.navy });
+
+  // Actor: Gemini AI (right side)
+  s.addShape("ellipse", { x: 11.7, y: 2.2, w: 0.5, h: 0.5, fill: { color: C.white }, line: { color: C.amber, width: 1.5 } });
+  s.addShape("line", { x: 11.95, y: 2.7, w: 0, h: 0.9, line: { color: C.amber, width: 1.5 } });
+  s.addShape("line", { x: 11.6, y: 2.95, w: 0.7, h: 0, line: { color: C.amber, width: 1.5 } });
+  s.addShape("line", { x: 11.95, y: 3.6, w: -0.3, h: 0.5, line: { color: C.amber, width: 1.5 } });
+  s.addShape("line", { x: 11.95, y: 3.6, w: 0.3, h: 0.5, line: { color: C.amber, width: 1.5 } });
+  s.addText("Gemini AI\n(external)", { x: 11.25, y: 4.15, w: 1.5, h: 0.6, align: "center", fontFace: FONT, fontSize: 12, bold: true, color: C.amber });
+
+  // System boundary
+  s.addShape("rect", { x: 3.1, y: 1.65, w: 7.1, h: 5.45, fill: { color: C.white }, line: { color: C.line, width: 1.25 } });
+  s.addText("AI Code Wizard System", { x: 3.1, y: 1.72, w: 7.1, h: 0.35, align: "center", fontFace: FONT, fontSize: 12, bold: true, color: C.gray });
+
+  // Use cases (ellipses)
+  const cases = [
+    ["Register / Login", 4.0, 2.3],
+    ["Generate Code", 6.9, 2.3],
+    ["Convert Code", 4.0, 3.5],
+    ["Debug Code", 6.9, 3.5],
+    ["View History", 4.0, 4.7],
+    ["Submit Feedback", 6.9, 4.7],
+    ["Download / Copy Code", 5.45, 5.9],
+  ];
+  cases.forEach(([t, x, y]) => {
+    s.addShape("ellipse", { x, y, w: 2.4, h: 0.85, fill: { color: C.light }, line: { color: C.blue, width: 1.25 } });
+    s.addText(t, { x, y, w: 2.4, h: 0.85, align: "center", valign: "middle", fontFace: FONT, fontSize: 11.5, bold: true, color: C.navy });
+  });
+
+  // User connections
+  arrow(s, 1.9, 2.95, 4.0, 2.72);
+  arrow(s, 1.9, 3.1, 4.0, 3.9);
+  arrow(s, 1.9, 3.3, 4.0, 5.1);
+  arrow(s, 1.9, 3.5, 5.45, 6.3);
+  // AI connections (the three AI-powered use cases)
+  arrow(s, 11.6, 2.95, 9.3, 2.72, { color: C.amber });
+  arrow(s, 11.6, 3.2, 9.3, 3.9, { color: C.amber });
+  label(s, 9.5, 2.1, 2.0, "AI processes request", { color: C.amber });
+}
+
+// ================= SLIDE: Sequence Diagram =================
+{
+  const s = slideBase("Sequence Diagram — Generate Code", "Message flow between components over time");
+  const actors = [
+    ["User", 0.8, C.navy],
+    ["React Frontend", 3.15, C.blue],
+    ["Express API", 5.7, C.cyan],
+    ["Auth Middleware", 8.1, C.gray],
+    ["LLM Service", 10.3, C.amber],
+    ["Database", 12.15, "16A34A"],
+  ];
+  // Actor boxes + lifelines
+  actors.forEach(([name, x, color]) => {
+    box(s, x - 0.72, 1.6, 1.6, 0.55, name, { line: color, fontSize: 11 });
+    s.addShape("line", { x, y: 2.15, w: 0, h: 4.9, line: { color: C.line, width: 1, dashType: "dash" } });
+  });
+  const msgs = [
+    // [fromX, toX, y, label]
+    [0.8, 3.15, 2.6, '1. types prompt, clicks "Generate"'],
+    [3.15, 5.7, 3.1, "2. POST /api/code/generate + JWT"],
+    [5.7, 8.1, 3.6, "3. verify token"],
+    [8.1, 5.7, 4.1, "4. token valid → userId"],
+    [5.7, 10.3, 4.6, "5. generateCode(prompt, lang)"],
+    [10.3, 5.7, 5.1, "6. generated code"],
+    [5.7, 12.15, 5.6, "7. save HistoryLog"],
+    [5.7, 3.15, 6.1, "8. 200 OK { code }"],
+    [3.15, 0.8, 6.6, "9. renders code viewer"],
+  ];
+  msgs.forEach(([x1, x2, y, t]) => {
+    arrow(s, x1, y, x2, y, { color: x1 > x2 ? C.gray : C.blue, dash: x1 > x2 ? "dash" : "solid" });
+    s.addText(t, { x: Math.min(x1, x2), y: y - 0.34, w: Math.abs(x2 - x1), h: 0.3, align: "center", fontFace: FONT, fontSize: 10.5, color: C.navy });
+  });
+}
+
+// ================= SLIDE: ER Diagram =================
+{
+  const s = slideBase("ER Diagram", "Entities, attributes and relationships in the database");
+  // USERS entity
+  box(s, 0.9, 2.3, 3.3, 2.6, "", { line: C.blue, lineW: 1.75 });
+  s.addText("USERS", { x: 0.9, y: 2.42, w: 3.3, h: 0.4, align: "center", fontFace: FONT, fontSize: 15, bold: true, color: C.blue });
+  s.addShape("line", { x: 1.1, y: 2.88, w: 2.9, h: 0, line: { color: C.line, width: 1 } });
+  s.addText("PK  _id : ObjectId\n     name : String\n     email : String  (unique)\n     password : String (bcrypt)\n     createdAt : Date", {
+    x: 1.15, y: 2.98, w: 2.9, h: 1.8, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+
+  // HISTORY_LOGS entity
+  box(s, 9.1, 1.7, 3.5, 3.1, "", { line: C.cyan, lineW: 1.75 });
+  s.addText("HISTORY_LOGS", { x: 9.1, y: 1.82, w: 3.5, h: 0.4, align: "center", fontFace: FONT, fontSize: 15, bold: true, color: C.cyan });
+  s.addShape("line", { x: 9.3, y: 2.28, w: 3.1, h: 0, line: { color: C.line, width: 1 } });
+  s.addText("PK  _id : ObjectId\nFK  userId : ObjectId\n     actionType : String\n     inputCode : String\n     outputCode : String\n     language : String\n     timestamp : Date", {
+    x: 9.35, y: 2.38, w: 3.1, h: 2.3, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+
+  // FEEDBACK entity
+  box(s, 9.1, 5.0, 3.5, 2.2, "", { line: C.amber, lineW: 1.75 });
+  s.addText("FEEDBACK", { x: 9.1, y: 5.12, w: 3.5, h: 0.4, align: "center", fontFace: FONT, fontSize: 15, bold: true, color: C.amber });
+  s.addShape("line", { x: 9.3, y: 5.58, w: 3.1, h: 0, line: { color: C.line, width: 1 } });
+  s.addText("PK  _id : ObjectId\nFK  userId : ObjectId\n     rating : Number (1-5)\n     comments : String", {
+    x: 9.35, y: 5.68, w: 3.1, h: 1.4, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+
+  // Relationship diamonds
+  s.addShape("diamond", { x: 5.6, y: 2.5, w: 2.1, h: 1.0, fill: { color: C.white }, line: { color: C.cyan, width: 1.5 } });
+  s.addText("performs", { x: 5.6, y: 2.5, w: 2.1, h: 1.0, align: "center", valign: "middle", fontFace: FONT, fontSize: 12, bold: true, color: C.cyan });
+  s.addShape("diamond", { x: 5.6, y: 5.0, w: 2.1, h: 1.0, fill: { color: C.white }, line: { color: C.amber, width: 1.5 } });
+  s.addText("submits", { x: 5.6, y: 5.0, w: 2.1, h: 1.0, align: "center", valign: "middle", fontFace: FONT, fontSize: 12, bold: true, color: C.amber });
+
+  // Connections with cardinality
+  s.addShape("line", { x: 4.2, y: 3.1, w: 1.4, h: -0.1, line: { color: C.cyan, width: 1.5 } });
+  s.addShape("line", { x: 7.7, y: 3.0, w: 1.4, h: 0.2, line: { color: C.cyan, width: 1.5 } });
+  s.addShape("line", { x: 4.2, y: 4.3, w: 1.4, h: 1.2, line: { color: C.amber, width: 1.5 } });
+  s.addShape("line", { x: 7.7, y: 5.5, w: 1.4, h: 0.4, line: { color: C.amber, width: 1.5 } });
+  label(s, 4.25, 2.72, 0.6, "1", { fontSize: 13, color: C.navy });
+  label(s, 8.4, 2.68, 0.6, "N", { fontSize: 13, color: C.navy });
+  label(s, 4.25, 4.45, 0.6, "1", { fontSize: 13, color: C.navy });
+  label(s, 8.4, 5.35, 0.6, "N", { fontSize: 13, color: C.navy });
+
+  s.addText("One user performs many history actions and submits many feedback entries. Every child record stores the owner's userId — this is how per-user data isolation is enforced.", {
+    x: 0.9, y: 6.6, w: 7.4, h: 0.7, fontFace: FONT, fontSize: 12, italic: true, color: C.gray });
+}
+
+// ================= SLIDE: Challenges & Learnings =================
+{
+  const s = slideBase("Challenges Faced & Key Learnings", "What we solved while building the project");
+  const rows = [
+    ["Database availability", "MongoDB Atlas can be unreachable (IP whitelist, network blocks).", "Built an automatic JSON-file fallback database so the app never goes down in development."],
+    ["AI reliability", "External AI APIs can fail, rate-limit, or return malformed output.", "Added a mock AI mode + response validation so every request returns a usable result."],
+    ["Secret management", "API keys were accidentally committed and GitHub blocked the push.", "Moved secrets to a gitignored .env file and rewrote git history to remove the leak."],
+    ["Per-user security", "All users' data lives in shared collections.", "JWT middleware extracts userId on every request; every query filters by it."],
+  ];
+  s.addText("Challenge", { x: 0.7, y: 1.7, w: 2.6, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: C.blue });
+  s.addText("Problem", { x: 3.5, y: 1.7, w: 4.4, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: C.blue });
+  s.addText("Solution / Learning", { x: 8.1, y: 1.7, w: 4.6, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: C.blue });
+  s.addShape("line", { x: 0.7, y: 2.12, w: 12.0, h: 0, line: { color: C.blue, width: 1.5 } });
+  rows.forEach((r, i) => {
+    const y = 2.3 + i * 1.2;
+    s.addText(r[0], { x: 0.7, y, w: 2.6, h: 1.1, fontFace: FONT, fontSize: 13, bold: true, color: C.navy, valign: "top" });
+    s.addText(r[1], { x: 3.5, y, w: 4.4, h: 1.1, fontFace: FONT, fontSize: 12, color: C.navy, valign: "top" });
+    s.addText(r[2], { x: 8.1, y, w: 4.6, h: 1.1, fontFace: FONT, fontSize: 12, color: C.navy, valign: "top" });
+    if (i < rows.length - 1) s.addShape("line", { x: 0.7, y: y + 1.08, w: 12.0, h: 0, line: { color: C.line, width: 0.75 } });
+  });
+}
+
 // ================= SLIDE 15: Database Design =================
 {
   const s = slideBase("Database Design", "MongoDB collections with automatic JSON-file fallback");
