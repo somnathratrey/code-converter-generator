@@ -301,7 +301,104 @@ function label(s, x, y, w, text, opts = {}) {
   ], { x: 7.4, y: 2.5, w: 5, h: 4, fontFace: FONT, fontSize: 12.5, color: C.navy, valign: "top", paraSpaceAfter: 8 });
 }
 
-// ================= SLIDE 10: Database Design =================
+// ================= SLIDE 10: Module Deep Dive — Code Generator =================
+{
+  const s = slideBase("Module 1 — Code Generator", "Natural language to working code");
+  s.addText("How it works", { x: 0.7, y: 1.6, w: 5.8, h: 0.4, fontFace: FONT, fontSize: 16, bold: true, color: C.blue });
+  s.addText([
+    { text: "User describes the task in plain English and picks a target language.", options: { bullet: true, breakLine: true } },
+    { text: "Backend wraps it in an expert system prompt for that language.", options: { bullet: true, breakLine: true } },
+    { text: "Gemini returns complete, runnable code with comments.", options: { bullet: true, breakLine: true } },
+    { text: "Result gets syntax display, Copy button and Download with correct file extension (.py, .js, .java, .cpp).", options: { bullet: true, breakLine: true } },
+  ], { x: 0.9, y: 2.1, w: 5.4, h: 2.6, fontFace: FONT, fontSize: 13, color: C.navy, paraSpaceAfter: 8, valign: "top" });
+
+  box(s, 6.7, 1.6, 6.0, 1.5, "", { line: C.blue });
+  s.addText("INPUT (prompt)", { x: 7.0, y: 1.72, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: C.blue });
+  s.addText('"Write a function that checks if a number is prime"  +  Language: Python', { x: 7.0, y: 2.1, w: 5.4, h: 0.85, fontFace: FONT, fontSize: 12.5, color: C.navy });
+  arrow(s, 9.7, 3.1, 9.7, 3.5);
+  box(s, 6.7, 3.5, 6.0, 3.0, "", { line: C.amber });
+  s.addText("OUTPUT (generated code)", { x: 7.0, y: 3.62, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: C.amber });
+  s.addText("def is_prime(n):\n    \"\"\"Return True if n is a prime number.\"\"\"\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True", {
+    x: 7.0, y: 4.0, w: 5.4, h: 2.4, fontFace: "Courier New", fontSize: 11, color: C.navy, valign: "top" });
+}
+
+// ================= SLIDE 11: Module Deep Dive — Code Converter =================
+{
+  const s = slideBase("Module 2 — Code Converter", "Translate code between languages while preserving logic");
+  s.addText("How it works", { x: 0.7, y: 1.6, w: 5.8, h: 0.4, fontFace: FONT, fontSize: 16, bold: true, color: C.blue });
+  s.addText([
+    { text: "User pastes source code and selects From and To languages.", options: { bullet: true, breakLine: true } },
+    { text: "AI translates idiomatically — not line-by-line — using the target language's conventions.", options: { bullet: true, breakLine: true } },
+    { text: "Variable names, logic and structure are preserved.", options: { bullet: true, breakLine: true } },
+    { text: "Both panels are shown side by side for easy comparison.", options: { bullet: true, breakLine: true } },
+  ], { x: 0.9, y: 2.1, w: 5.4, h: 2.6, fontFace: FONT, fontSize: 13, color: C.navy, paraSpaceAfter: 8, valign: "top" });
+
+  box(s, 6.7, 1.6, 2.9, 4.6, "", { line: C.blue });
+  s.addText("FROM: Python", { x: 6.9, y: 1.72, w: 2.5, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: C.blue });
+  s.addText("def greet(name):\n    return (\n      f\"Hello, {name}!\"\n    )\n\nprint(greet(\"Som\"))", { x: 6.9, y: 2.15, w: 2.6, h: 3.8, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+  arrow(s, 9.6, 3.9, 9.9, 3.9);
+  box(s, 9.9, 1.6, 2.9, 4.6, "", { line: C.amber });
+  s.addText("TO: JavaScript", { x: 10.1, y: 1.72, w: 2.5, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: C.amber });
+  s.addText("function greet(name) {\n  return (\n    `Hello, ${name}!`\n  );\n}\n\nconsole.log(\n  greet(\"Som\")\n);", { x: 10.1, y: 2.15, w: 2.6, h: 3.8, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+}
+
+// ================= SLIDE 12: Module Deep Dive — Code Debugger =================
+{
+  const s = slideBase("Module 3 — Code Debugger", "Find and fix syntax & logical errors automatically");
+  s.addText("How it works", { x: 0.7, y: 1.6, w: 5.8, h: 0.4, fontFace: FONT, fontSize: 16, bold: true, color: C.blue });
+  s.addText([
+    { text: "User pastes buggy code and selects its language.", options: { bullet: true, breakLine: true } },
+    { text: "AI analyses it and returns a structured list of issues — each with a type (Syntax / Logic) and explanation.", options: { bullet: true, breakLine: true } },
+    { text: "A fully corrected version of the code is returned alongside.", options: { bullet: true, breakLine: true } },
+    { text: "Issues are shown as colour-coded badges; corrected code is copyable.", options: { bullet: true, breakLine: true } },
+  ], { x: 0.9, y: 2.1, w: 5.4, h: 2.6, fontFace: FONT, fontSize: 13, color: C.navy, paraSpaceAfter: 8, valign: "top" });
+
+  box(s, 6.7, 1.6, 6.0, 1.6, "", { line: "DC2626" });
+  s.addText("BUGGY INPUT", { x: 7.0, y: 1.72, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: "DC2626" });
+  s.addText("def divide(a, b)\n    result = a / b\n    print(result", { x: 7.0, y: 2.1, w: 5.4, h: 1.0, fontFace: "Courier New", fontSize: 11, color: C.navy, valign: "top" });
+  arrow(s, 9.7, 3.2, 9.7, 3.55);
+  box(s, 6.7, 3.55, 6.0, 1.35, "", { line: C.cyan });
+  s.addText("ISSUES FOUND", { x: 7.0, y: 3.65, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: C.cyan });
+  s.addText("1. Syntax Error — missing ':' after function definition\n2. Syntax Error — unclosed parenthesis in print()\n3. Logic Warning — no zero-division check for b", { x: 7.0, y: 4.0, w: 5.4, h: 0.85, fontFace: FONT, fontSize: 11, color: C.navy, valign: "top" });
+  arrow(s, 9.7, 4.9, 9.7, 5.25);
+  box(s, 6.7, 5.25, 6.0, 1.55, "", { line: "16A34A" });
+  s.addText("CORRECTED CODE", { x: 7.0, y: 5.35, w: 5.4, h: 0.35, fontFace: FONT, fontSize: 12, bold: true, color: "16A34A" });
+  s.addText("def divide(a, b):\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    print(a / b)", { x: 7.0, y: 5.7, w: 5.4, h: 1.05, fontFace: "Courier New", fontSize: 10.5, color: C.navy, valign: "top" });
+}
+
+// ================= SLIDE 13: Project Structure =================
+{
+  const s = slideBase("Project Structure", "Clean separation of frontend and backend");
+  s.addText("backend/", { x: 0.8, y: 1.7, w: 5.5, h: 0.4, fontFace: "Courier New", fontSize: 16, bold: true, color: C.cyan });
+  s.addText(
+    "src/\n  server.js           — Express app entry point\n  config/db.js        — MongoDB connect + fallback\n  middleware/\n    authMiddleware.js  — JWT verification\n  models/schemas.js   — User, HistoryLog, Feedback\n  routes/\n    auth.js            — register / login\n    code.js            — generate, convert, debug,\n                          history, feedback\n  services/\n    llmService.js      — Gemini / mock AI\n    dbFallback.js      — JSON database engine\ndata/local_db.json    — fallback storage\n.env                  — secrets (gitignored)",
+    { x: 1.0, y: 2.15, w: 5.6, h: 4.9, fontFace: "Courier New", fontSize: 11, color: C.navy, valign: "top" });
+
+  s.addText("frontend/", { x: 7.0, y: 1.7, w: 5.5, h: 0.4, fontFace: "Courier New", fontSize: 16, bold: true, color: C.blue });
+  s.addText(
+    "src/\n  App.jsx             — routing + auth state\n  components/\n    Auth.jsx           — login / register form\n    Dashboard.jsx      — tab navigation shell\n    CodeGenerator.jsx  — generate module UI\n    CodeConverter.jsx  — convert module UI\n    CodeDebugger.jsx   — debug module UI\n    HistoryLog.jsx     — past activity list\n    FeedbackForm.jsx   — star rating form\n    CodeViewer.jsx     — code display + download\nvite.config.js        — dev server + API proxy",
+    { x: 7.2, y: 2.15, w: 5.6, h: 4.9, fontFace: "Courier New", fontSize: 11, color: C.navy, valign: "top" });
+}
+
+// ================= SLIDE 14: How to Run =================
+{
+  const s = slideBase("How to Run the Project", "Two terminals, three minutes");
+  const steps = [
+    ["1", "Configure", "Copy backend/.env.example to backend/.env. Set JWT_SECRET (any random string) and GEMINI_API_KEY. MONGODB_URI is optional — without it the JSON fallback database is used."],
+    ["2", "Start backend", "cd backend  →  npm install  →  npm start.  Server runs at http://localhost:5000 (health check: /health)."],
+    ["3", "Start frontend", "cd frontend  →  npm install  →  npm run dev.  Vite serves the app at http://localhost:5173 and proxies /api calls to the backend."],
+    ["4", "Use the app", "Open http://localhost:5173, register an account, and start generating, converting and debugging code."],
+  ];
+  steps.forEach((st, i) => {
+    const y = 1.8 + i * 1.25;
+    s.addShape("roundRect", { x: 0.7, y, w: 0.75, h: 0.75, rectRadius: 0.1, fill: { color: C.blue } });
+    s.addText(st[0], { x: 0.7, y, w: 0.75, h: 0.75, align: "center", valign: "middle", fontFace: FONT, fontSize: 22, bold: true, color: C.white });
+    s.addText(st[1], { x: 1.7, y, w: 2.5, h: 0.75, valign: "middle", fontFace: FONT, fontSize: 16, bold: true, color: C.navy });
+    s.addText(st[2], { x: 4.3, y, w: 8.4, h: 1.05, valign: "middle", fontFace: FONT, fontSize: 12.5, color: C.navy });
+  });
+}
+
+// ================= SLIDE 15: Database Design =================
 {
   const s = slideBase("Database Design", "MongoDB collections with automatic JSON-file fallback");
   const tables = [
